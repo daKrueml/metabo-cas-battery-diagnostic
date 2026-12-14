@@ -176,10 +176,3 @@ For 5S Li-Ion CAS packs (`15.0 V` cutoff to `20.8 V` / `21.0 V` full charge), op
 
 ---
 
-## 9. Hardware Interface for Diagnostics & Bus Sniffing
-
-* **Safety Note for Passive Sniffer Mode:** When connecting a diagnostic monitor in parallel between a battery pack and a charger or tool (via patch leads on `B−` and `D`), the microcontroller's `TX` pin must remain strictly high-impedance (`INPUT` / open-drain disabled) to prevent bus contention on the single-wire line.
-* **RX Input Path (`R2 = 1 kΩ`, `DZ1 = 3.3 V`):** Current limiting and overvoltage clamping for the microcontroller UART RX pin (`GPIO16`).
-* **Bus Pull-Up (`R1 = 10 kΩ` to `3.3 V`):** Establishes the idle `HIGH` logic level in stand-alone tester mode when no charger is attached.
-* **TX Driver Path (`D1 = 1N4148`, cathode to TX):** Decouples the TX pin (`GPIO17`); pulls line `D` `LOW` only when TX outputs `LOW`, and blocks when TX is `HIGH`.
-* **Voltage Divider (`R4 = 100 kΩ` / `R5 = 15 kΩ`):** Divider ratio `7.6667` for measuring `B+` up to `25.3 V` via the `3.3 V` ADC (`GPIO34`).
