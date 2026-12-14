@@ -16,7 +16,7 @@ The Metabo Cordless Alliance System (CAS) uses a 5-pin flat-blade connector inte
 
 * **UART Configuration:** Standard asynchronous serial framing with **8 data bits, no parity, and 1 stop bit (`8N1`)**.
 * **Logic Levels:** Idle state is logic `HIGH` (held via a pull-up to `3.3 V`); active nodes pull line `D` `LOW` toward `B−` via an open-drain driver or a decoupling diode (e.g., `1N4148`, cathode connected to the TX pin).
-* **Standard Baud Rate:** `2400 bps` (bit period `≈ 416.7 µs`; common scan rates for diagnostic tools: `1200`, `2400`, `4800`, `9600`, `19200 bps`).
+* **Standard Baud Rate:** `2400 bps` (bit period `≈ 416.7 µs`).
 * **Single-Wire Echo Behavior:** Because transmit (`TX`) and receive (`RX`) paths share the same physical line `D`, an active transmitter immediately receives every byte it transmits as an echo on its own `RX` line.
 * **Frame Synchronization:** Every valid telegram consists of **exactly 4 bytes**. Inter-byte delays within a single frame are well below `30 ms`; an inter-byte timeout of `≥ 30 ms` resets the receive buffer back to byte 0.
 
